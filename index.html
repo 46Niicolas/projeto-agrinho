@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Forte e Sustentável - Interativo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo"><i class="fa-solid fa-leaf"></i> Agro<span>Forte</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#pilares">Pilares</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#calculadora">Simulador</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Agro Forte, Futuro Sustentável</h1>
+            <p>A potência da produção agrícola em harmonia com a preservação ambiental.</p>
+            <a href="#calculadora" class="btn-principal">Simular Meu Impacto</a>
+        </div>
+    </section>
+
+    <section id="pilares" class="secao">
+        <h2>Nossos Pilares</h2>
+        <div class="cards-container">
+            <div class="card">
+                <i class="fa-solid fa-seedling"></i>
+                <h3>Tecnologia Verde</h3>
+                <p>Uso de IA e drones para otimização de recursos.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-solar-panel"></i>
+                <h3>Energia Limpa</h3>
+                <p>Fazendas movidas a matrizes 100% renováveis.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-earth-americas"></i>
+                <h3>Solo Vivo</h3>
+                <p>Técnicas avançadas de plantio direto e rotação.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projetos" class="secao bg-claro">
+        <h2>Projetos em Destaque</h2>
+        <p class="subtitulo">Filtre para conhecer nossas iniciativas no campo</p>
+        
+        <div class="filtros-container">
+            <button class="btn-filtro ativo" onclick="filtrarProjetos('todos')">Todos</button>
+            <button class="btn-filtro" onclick="filtrarProjetos('tech')">Tecnologia</button>
+            <button class="btn-filtro" onclick="filtrarProjetos('conser')">Conservação</button>
+        </div>
+
+        <div class="galeria">
+            <div class="item-projeto tech">
+                <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=400&q=80" alt="Drones">
+                <h4>Monitoramento por Drone</h4>
+                <p>Mapeamento térmico que evita o desperdício de água.</p>
+            </div>
+            <div class="item-projeto conser">
+                <img src="https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?auto=format&fit=crop&w=400&q=80" alt="Reflorestamento">
+                <h4>Corredores Ecológicos</h4>
+                <p>Interligação de matas nativas para preservação da fauna.</p>
+            </div>
+            <div class="item-projeto tech">
+                <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad451?auto=format&fit=crop&w=400&q=80" alt="Irrigação">
+                <h4>Irrigação Inteligente</h4>
+                <p>Sensores subterrâneos que liberam água gotejada sob demanda.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="calculadora" class="secao">
+        <div class="calculadora-box">
+            <h2>Simulador de Impacto Verde</h2>
+            <p>Insira o tamanho da sua propriedade simulada para ver o potencial de mitigação ecológica.</p>
+            
+            <div class="input-group">
+                <input type="number" id="hectares" placeholder="Quantidade de Hectares (ex: 50)">
+                <button onclick="calcularImpacto()">Calcular Benefício</button>
+            </div>
+
+            <div id="resultado-calc" class="resultado-escondido">
+                <div class="resultado-item">
+                    <i class="fa-solid fa-cloud-arrow-down"></i>
+                    <p><strong id="co2-val">0</strong> toneladas de CO₂ retidas por ano.</p>
+                </div>
+                <div class="resultado-item">
+                    <i class="fa-solid fa-droplet"></i>
+                    <p><strong id="agua-val">0</strong> litros de água economizados/dia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="secao bg-claro">
+        <h2>Fale Conosco</h2>
+        <form class="formulario" onsubmit="event.preventDefault(); alert('Mensagem enviada com sucesso! Nossa equipe entrará em contato.');">
+            <input type="text" placeholder="Seu Nome" required>
+            <input type="email" placeholder="Seu E-mail" required>
+            <textarea placeholder="Como podemos ajudar o seu negócio a crescer sustentavelmente?" rows="5" required></textarea>
+            <button type="submit" class="btn-principal">Enviar Mensagem</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 AgroForte Sustentável. Tecnologia a serviço da terra.</p>
+    </footer>
+
+    <script>
+        // Função de Filtro da Galeria
+        function filtrarProjetos(categoria) {
+            const itens = document.querySelectorAll('.item-projeto');
+            const botoes = document.querySelectorAll('.btn-filtro');
+            
+            // Atualiza botão ativo
+            botoes.forEach(btn => btn.classList.remove('ativo'));
+            event.target.classList.add('ativo');
+
+            // Filtra os cards
+            itens.forEach(item => {
+                if (categoria === 'todos' || item.classList.contains(categoria)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Função do Simulador
+        function calcularImpacto() {
+            const hectares = document.getElementById('hectares').value;
+            if (hectares <= 0 || hectares === '') {
+                alert('Por favor, insira um número válido de hectares.');
+                return;
+            }
+
+            // Cálculos fictícios baseados em médias de sustentabilidade agro
+            const co2Retido = (hectares * 4.8).toFixed(1);
+            const aguaEconomizada = (hectares * 120).toLocaleString('pt-BR');
+
+            document.getElementById('co2-val').innerText = co2Retido;
+            document.getElementById('agua-val').innerText = aguaEconomizada;
+
+            // Mostra o container de resultados
+            document.getElementById('resultado-calc').classList.remove('resultado-escondido');
+            document.getElementById('resultado-calc').classList.add('resultado-visivel');
+        }
+    </script>
+</body>
+</html>
